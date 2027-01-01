@@ -80,7 +80,7 @@ extern const char *hack_log_path(void);
 }
 - (void)refresh {
     BOOL ready=hack_il2cpp_ready();
-    self.status.text=ready?@"●  IL2CPP detected":@"○  Waiting for IL2CPP";
+    self.status.text=ready?@"●  IL2CPP symbols resolved":@"○  Waiting for IL2CPP symbols";
     self.status.textColor=ready?[UIColor colorWithRed:.30 green:.88 blue:.55 alpha:1]:UIColor.systemYellowColor;
     self.patches.text=[NSString stringWithFormat:@"Patched methods: %d",hack_patch_count()];
 }
