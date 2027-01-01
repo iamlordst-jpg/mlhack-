@@ -29,3 +29,6 @@ hooks can be safely enabled or disabled at runtime.
 This is an unsigned arm64 Mach-O dylib intended for a compatible injected
 environment. Building successfully does not establish runtime compatibility
 with a particular game or injection method.
+
+
+Build workflow configured on main.
