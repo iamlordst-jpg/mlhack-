@@ -16,10 +16,20 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Install iOS signing utility
+        run: |
+          brew install ldid
+
       - name: Build arm64 iOS dylib
         run: |
           chmod +x build.sh
           ./build.sh
+
+      - name: Ad-hoc sign dylib for jailbreak loading
+        run: |
+          ldid -S hack.dylib
+          test -s hack.dylib
+          echo "ldid signing completed"
 
       - name: Verify Mach-O architecture
         run: |
